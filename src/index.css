@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  transition: colors 0.3s ease-in-out;
+}
+
+html {
+  scroll-behavior: smooth;
+  @apply overflow-x-hidden;
+}
+
+body {
+  @apply bg-white text-accent-900 overflow-x-hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Typography Utilities */
+.h1-title {
+  @apply text-5xl md:text-6xl font-bold font-display text-accent-900 leading-tight;
+}
+
+.h2-title {
+  @apply text-4xl md:text-5xl font-bold font-display text-accent-900 leading-snug;
+}
+
+.h3-title {
+  @apply text-3xl md:text-4xl font-bold font-display text-accent-900;
+}
+
+.h4-title {
+  @apply text-2xl md:text-3xl font-semibold font-display text-accent-900;
+}
+
+.body-lg {
+  @apply text-lg text-accent-700 leading-relaxed;
+}
+
+.body-md {
+  @apply text-base text-accent-700 leading-relaxed;
+}
+
+.body-sm {
+  @apply text-sm text-accent-600 leading-relaxed;
+}
+
+/* Button Styles */
+.btn {
+  @apply inline-flex items-center justify-center px-6 py-3 font-semibold rounded-lg transition-all duration-300 active:scale-95;
+}
+
+.btn-primary {
+  @apply btn bg-primary-500 text-white hover:bg-primary-600 shadow-lg hover:shadow-xl;
+}
+
+.btn-secondary {
+  @apply btn bg-secondary-500 text-white hover:bg-secondary-600 shadow-lg hover:shadow-xl;
+}
+
+.btn-outline {
+  @apply btn border-2 border-primary-500 text-primary-500 hover:bg-primary-50;
+}
+
+.btn-sm {
+  @apply px-4 py-2 text-sm;
+}
+
+.btn-lg {
+  @apply px-8 py-4 text-lg;
+}
+
+/* Card Styles */
+.card {
+  @apply bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6;
+}
+
+.card-hover {
+  @apply card hover:-translate-y-1 cursor-pointer;
+}
+
+/* Section Spacing */
+
+.section-padding {
+  @apply py-16 md:py-24 lg:py-32;
+}
+
+/* Hero başlık alanı için daha küçük padding */
+.hero-section-padding {
+  @apply py-8 md:py-12 lg:py-16;
+}
+
+.container-custom {
+  @apply container mx-auto px-4 md:px-6 lg:px-8;
+}
+
+/* Gradient Utilities */
+.gradient-primary {
+  @apply bg-gradient-to-r from-primary-500 to-secondary-500;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent;
+}
+
+/* Form Styles */
+.input-field {
+  @apply w-full px-4 py-3 border border-accent-200 rounded-lg focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-colors;
+}
+
+.input-error {
+  @apply border-red-500 focus:border-red-500 focus:ring-red-100;
+}
+
+/* Responsive Grid */
+.grid-responsive {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-accent-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-400 rounded-full hover:bg-primary-500;
+}
+
+/* Selection Styling */
+::selection {
+  @apply bg-primary-500 text-white;
+}
